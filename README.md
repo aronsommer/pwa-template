@@ -25,7 +25,7 @@ All URLs are relative, so it works at `user.github.io/repo/` and on a custom dom
 
 **Rebrand**: the name in `index.html`, `app.js`, `manifest.json` (`name`, and `short_name` for the label under the home screen icon) and `sw.js` (`PREFIX`), the colors in `style.css` and `manifest.json`, the [icons](#icons), the font in `fonts/`.
 
-**Add a file**: list it in `SHELL` in `sw.js`. A script or stylesheet is also requested with `?v=__BUILD_TIMESTAMP__`, and listed in `SHELL` with the same `?v=`. If the request is not in `index.html`, add that file to the `sed` line in `.github/workflows/deploy.yml`.
+**Add a file**: list it in `SHELL` in `sw.js`. A script or stylesheet is also requested with `?v=__VERSION__`, and listed in `SHELL` with the same `?v=`. If the request is not in `index.html`, add that file to the `sed` line in `.github/workflows/deploy.yml`.
 
 ## Offline and updates
 

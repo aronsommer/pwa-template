@@ -21,11 +21,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v5
 
-      - name: Inject build timestamp
+      - name: Inject version
         run: |
-          BUILD_TIMESTAMP=$(date -u +"%Y%m%d%H%M%S")
-          sed -i "s|__BUILD_TIMESTAMP__|${BUILD_TIMESTAMP}|g" index.html sw.js
-          echo "Injected build timestamp: $BUILD_TIMESTAMP"
+          VERSION=$(TZ=UTC git log -1 --format=%cd --date=format-local:%Y%m%d%H%M%S)
+          sed -i "s|__VERSION__|${VERSION}|g" index.html sw.js
+          echo "Injected version: $VERSION"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5

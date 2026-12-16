@@ -1,6 +1,6 @@
 // The deploy workflow replaces this with the UTC time of the deploy, which both
 // renames the cache and changes this file, the one thing a browser re-checks.
-const VERSION = "__BUILD_TIMESTAMP__";
+const VERSION = "__VERSION__";
 const PREFIX = "pwa-template-";
 const CACHE = PREFIX + VERSION;
 
